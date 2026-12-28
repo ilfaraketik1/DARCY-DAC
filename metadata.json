@@ -1,0 +1,6 @@
+{
+  "name": "DARCY-DAC",
+  "description": "Parametric EQ tuner, biquad coefficient calculator, WebHID packet debugger, and Android root hidraw bridge generator for USB-C DAC dongles such as KTMicro KZ Acoustics C04.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
