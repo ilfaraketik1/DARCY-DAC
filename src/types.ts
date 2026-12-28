@@ -101,3 +101,17 @@ export interface WebHidNavigator {
     getDevices(): Promise<WebHidDevice[]>;
   };
 }
+
+export interface DarcyAndroidBridge {
+  isAvailable(): boolean;
+  getDeviceStatus(): string;
+  requestPermission(): void;
+  readReportDescriptor(): string;
+  sendPacket(hex: string): string;
+}
+
+declare global {
+  interface Window {
+    DarcyAndroid?: DarcyAndroidBridge;
+  }
+}

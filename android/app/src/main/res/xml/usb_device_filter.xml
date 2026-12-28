@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KTMicro (0x31b2 = 12722) KZ Acoustics C04 (0x0313 = 787) -->
+    <usb-device vendor-id="12722" product-id="787" />
+    <!-- All KTMicro vendor 0x31b2 devices -->
+    <usb-device vendor-id="12722" />
+</resources>

@@ -170,6 +170,31 @@ export function App() {
   };
 
   const handleConnectWebHid = async () => {
+    if (window.DarcyAndroid?.isAvailable()) {
+      window.DarcyAndroid.requestPermission();
+      setTransport('bridge');
+      const status = window.DarcyAndroid.getDeviceStatus();
+      const rdesc = window.DarcyAndroid.readReportDescriptor();
+      addLog({
+        direction: 'INFO',
+        transport: 'bridge',
+        summary: 'Android USB Host',
+        hex: status,
+      });
+      if (rdesc && !rdesc.startsWith('ERR:')) {
+        addLog({
+          direction: 'RX',
+          transport: 'bridge',
+          summary: 'Report Descriptor (If3)',
+          hex: rdesc,
+        });
+        showToast('Read HID Report Descriptor via Android USB Host.');
+      } else {
+        showToast(rdesc ? rdesc.slice(4).trim() : 'Requested USB permission.');
+      }
+      return;
+    }
+
     if (webHidDevice) {
       try {
         await webHidDevice.close();
@@ -254,6 +279,35 @@ export function App() {
     }
 
     if (transport === 'bridge') {
+      if (window.DarcyAndroid?.isAvailable()) {
+        try {
+          const rxHex = window.DarcyAndroid.sendPacket(bytesToHex(bytes));
+          if (rxHex.startsWith('ERR:')) {
+            addLog({
+              direction: 'ERR',
+              transport: 'bridge',
+              summary: 'USB Host Error',
+              hex: rxHex.slice(4).trim(),
+            });
+          } else if (rxHex.trim().length > 0) {
+            addLog({
+              direction: 'RX',
+              transport: 'bridge',
+              summary: 'USB EP 0x83 IN',
+              hex: rxHex,
+            });
+          }
+        } catch (err) {
+          addLog({
+            direction: 'ERR',
+            transport: 'bridge',
+            summary: 'Android Bridge Error',
+            hex: err instanceof Error ? err.message : 'sendPacket failed',
+          });
+        }
+        return;
+      }
+
       try {
         const res = await fetch('http://127.0.0.1:8787/tx', {
           method: 'POST',
@@ -274,7 +328,7 @@ export function App() {
           direction: 'ERR',
           transport: 'bridge',
           summary: 'Bridge Offline',
-          hex: 'Start darcy_bridge.py on 127.0.0.1:8787 first',
+          hex: 'Install APK or start darcy_bridge.py on 127.0.0.1:8787',
         });
       }
       return;

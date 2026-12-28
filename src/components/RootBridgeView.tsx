@@ -165,7 +165,7 @@ HTTPServer((HOST, PORT), BridgeHandler).serve_forever()`;
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#1F2733] pb-5">
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-[#E6EDF3]">
-            Android Root USB & hidraw Bridge
+            Android APK & USB Host Bridge
           </h2>
           <p className="mt-1 text-sm text-[#8B949E]">
             Verified {deviceInfo.usbid} Interface 3: HID 1.11 · 70-byte report descriptor · EP 0x03 OUT / 0x83 IN (16-byte Interrupt).
@@ -181,6 +181,20 @@ HTTPServer((HOST, PORT), BridgeHandler).serve_forever()`;
           />
         </label>
       </div>
+
+      <section className="p-4 rounded-md bg-[#10141B] border border-[#1F2733] space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-semibold text-[#E6EDF3]">
+            APK Project Ready (GitHub Actions Build)
+          </h3>
+          <span className="text-xs font-mono text-cyan-400">
+            android/ + .github/workflows/build-apk.yml
+          </span>
+        </div>
+        <p className="text-xs text-[#8B949E] leading-relaxed">
+          Sync/push this repo to GitHub, then open <strong className="text-[#E6EDF3]">Actions → Build Android APK</strong> to download <span className="font-mono text-[#E6EDF3]">DARCY-DAC-debug.apk</span>. The APK wraps this UI in a WebView with native Kotlin <span className="font-mono text-[#E6EDF3]">UsbManager</span> access to <span className="font-mono text-[#E6EDF3]">31b2:0313</span> Interface 3 (EP 0x03 OUT / 0x83 IN, 16-byte packets) — no Termux required.
+        </p>
+      </section>
 
       <CodeBlock
         id="rdesc"
